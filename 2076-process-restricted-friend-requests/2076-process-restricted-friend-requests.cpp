@@ -149,6 +149,11 @@ public:
                 // cannot be friends, toh that means [0,2] cannot be friends
                 // either
 
+                // toh overall [6,8] ki friendship rok raha hai [1,3] wala since
+                // dono ke super parents same hai toh indirect friend request
+                // banegi yehi scene , both have super parent pair [0,2] yehi
+                // scene hai
+
                 // toh here [sup_m,sup_n] cant be friends, to we will check this
                 // with the request [sup_u,sup_v], agar same group mila means
                 // these cant be friends, in which case send false
