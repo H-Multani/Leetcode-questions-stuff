@@ -89,7 +89,7 @@ public:
         // it will make sense trustt
 
         // n nodes ka dsu bano pehle toh
-        DSU *dsu = new DSU(n);
+        DSU* dsu = new DSU(n);
 
         // ab ans banaenge direct
         vector<bool> ans;
@@ -133,13 +133,21 @@ public:
                 // toh agar ye pair restricted me hai toh nai bana payenge apan
                 // since dusre nodes clash honge, like suppose nodes 1 and 3
                 // cannot be friends, 1 ka super parent is 0, 3 ka super parent
-                // is 2, toh meaning [0,2] cant be friends either
+                // is 2, toh meaning [0,2] cant be friends either(since 0 ka
+                // child is 1 and 2 ka child is 3 so indirect friend ban jayenge
+                // which is not needed )
 
                 // ab maan lo aage chal kar we have node 6 and 8 for friend
                 // requests, 6 ka super parent is 0 and 8 ka super parent is 2,
-                // meaning [0,8] wala friendship banane ka baat chalra, toh ye
+                // meaning [0,2] wala friendship banane ka baat chalra, toh ye
                 // nai kar payenge since 1 and 3 wala clash karega yaha yehi
                 // logic hai
+
+                // basically apan [6,8] ko friends nai bana sakte bcoz 6 ka
+                // super parent is 0 and 8 ka super parent is 2, toh basically
+                // [0,2] ka friends banega, lekin 0 ka child 1 and 2 ka child 3
+                // cannot be friends, toh that means [0,2] cannot be friends
+                // either
 
                 // toh here [sup_m,sup_n] cant be friends, to we will check this
                 // with the request [sup_u,sup_v], agar same group mila means
@@ -162,8 +170,9 @@ public:
             }
             if (found) {
                 // we here means found=true, means koi bhi restriction nai mila
-                // apan ko means u and v can be friends,iss case me u and v join kardo
-                dsu->unionSets(u,v);
+                // apan ko means u and v can be friends,iss case me u and v join
+                // kardo
+                dsu->unionSets(u, v);
 
                 // and since these can be friends means ans me true bhej do
                 ans.push_back(true);
