@@ -81,6 +81,30 @@ public:
         // par jaa kar characters nikal lenge, sort the characters, place in
         // original place and GG
 
+        // basically if pairs like [0,3],[3,7] then 0,3,7 have characters which
+        // can be swapped among  each other ie idx 0 wala char can go to idx 3,7
+        // and vice versa.
+
+        // toh apan inn idx 0,3,7 par normal logic se sorting kar
+        // sakte hai since we need lexico smallest order.
+
+        // toh apan DSU se sabke parent common kar denge and then idx 0,3,7 wale
+        // char nikal lenge,
+
+        // sort kar denge (since ye idx wale char can swap to any place among
+        // themselves, which is basically sorting ka logic lekin on select idx
+        // characters only ),
+
+        // then new characters ko original idx 0,3,7 ki place
+        // par rakh denge , this way current component ke liye lexico smallest
+        // order mil gaya
+
+        // do this for all components
+
+        // isse saare components ke characters apne hisab se lexico smallest
+        // order me rahenge, which is what we needed, and all update the og
+        // string s, toh end me wahi return kar denge
+
         int n = s.size();
 
         // DSU bana lo
@@ -91,7 +115,8 @@ public:
             dsu->unionSets(it[0], it[1]);
         }
 
-        // ek bari DSU update kardo
+        // ek bari DSU update kardo, so that parent array is updated with latest
+        // indexes
         dsu->update();
 
         // ab DSU par chalenge apan , common parents wale saare nikal lenge save
@@ -100,6 +125,9 @@ public:
         // common parent wale saare idx nikal lo
         unordered_map<int, vector<int>> mpp;
         for (int i = 0; i < n; i++) {
+
+            // current idx i wale character ka parent is dus->parent[i] map me
+            // daal do
             mpp[dsu->parent[i]].push_back(i);
         }
 
@@ -108,24 +136,38 @@ public:
             // current parent ke idx which can swap within themselves are
             // it.second
 
-            // it.second wale idx ke characters nikal lo string bana lo abhi ke liye
-            string curr="";
-            for(auto it2:it.second){
-                curr+=s[it2];
+            // it.second wale idx ke characters nikal lo string bana lo abhi ke
+            // liye
+            string curr = "";
+            for (auto it2 : it.second) {
+                curr += s[it2];
             }
 
-            // ye wale saare characters can swap within themselves any time they want and we need lexicographic smallest string , toh lexico smallest order me jama do, sort the curr stirng to that saare characters correct posn par aa jaaye
-            sort(curr.begin(),curr.end());
-            // curr par iterate ke liye idx lagega 
-            int i=0;
+            // ye wale saare characters can swap within themselves any time they
+            // want and we need lexicographic smallest string , toh lexico
+            // smallest order me jama do, sort the curr stirng to that saare
+            // characters correct posn par aa jaaye
+            sort(curr.begin(), curr.end());
 
-            // ab iterate through the indexes again lekin this time update in original string s
-            for(auto it2:it.second){
-                s[it2]=curr[i];
+            // ab we have characters ka correct order, lekin isko correct idx me
+            // original string me bhi daalna padega
+
+            // curr par iterate ke liye idx lagega
+            int i = 0;
+
+            // ab iterate through the indexes again lekin this time update in
+            // original string s
+            for (auto it2 : it.second) {
+
+                // s[it2] wala char ki jagah new character aayega ab curr[i], this is lexico smallest order 
+                s[it2] = curr[i];
+
+                // current character sahi place par place kar diye hai apan idx aage badhao 
                 i++;
             }
-            // ab original string me update kar diya, saare characters are at the best lexico smallest posn they can get to by swapping among each other
-
+            // ab original string me update kar diya, saare characters are at
+            // the best lexico smallest posn they can get to by swapping among
+            // each other
         }
 
         // we here means sab update ho chuka hoga originals string me return s
