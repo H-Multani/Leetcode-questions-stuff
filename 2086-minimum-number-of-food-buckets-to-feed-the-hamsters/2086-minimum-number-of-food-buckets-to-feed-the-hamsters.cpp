@@ -21,7 +21,7 @@ public:
         // denge so that aage wala kha paye, otherwise peeche plate rakh denge
         // if 2 hamsters are adjacent
 
-        vector<bool> plate(n,false);
+        vector<bool> plate(n, false);
 
         for (int i = 0; i < n; i++) {
             // current banda khali hai toh aage badho
@@ -54,22 +54,31 @@ public:
             // we here means aage ya hamster hai ya line khatam hai, toh aage
             // toh nai rakh payenge
 
-            // we here means peeche possible hai plate padi ho khali wali, if plate padi hai toh bhar do ek food bucket, also check if waha hamster na ho, since apan hamster wali space par plate nai rakhenge toh vo empty hi maanega but waha hamster hai,
-            if(i>0 && !plate[i-1] && s[i-1]!='H'){
-                // means plate available hai, peeche wale me rakh do bucket and aage badho
-                plate[i-1]=true;
+            // we here means peeche possible hai plate padi ho khali wali, if
+            // plate padi hai toh bhar do ek food bucket, also check if waha
+            // hamster na ho, since apan hamster wali space par plate nai
+            // rakhenge toh vo empty hi maanega but waha hamster hai, tph uska
+            // condition alag rakhna
+            if (i > 0 && !plate[i - 1] && s[i - 1] != 'H') {
+                // means plate available hai, peeche wale me rakh do bucket and
+                // aage badho
+                plate[i - 1] = true;
                 continue;
             }
 
-            // apan yaha aayenge hi nahi since we here means na aage jagah hai, na peeche jagah hai, iss case me current hamster feed not possible, return -1
+            // apan yaha aayenge hi nahi since we here means na aage jagah hai,
+            // na peeche jagah hai, iss case me current hamster feed not
+            // possible, return -1
             return -1;
         }
 
-        // we here means saare buckets rakh diye hai, count karlo kitne bucket hai and GG
-        int ans=0;
+        // we here means saare buckets rakh diye hai, count karlo kitne bucket
+        // hai and GG
+        int ans = 0;
 
-        for(auto it:plate){
-            if(it) ans++;
+        for (auto it : plate) {
+            if (it)
+                ans++;
         }
 
         return ans;
