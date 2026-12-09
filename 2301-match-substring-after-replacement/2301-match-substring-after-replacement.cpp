@@ -33,7 +33,15 @@ public:
             // agar substring ban gyi toh return true
             for (int j = 0; j < n; j++) {
 
-                if (s[i+j] == sub[j] || mpp[sub[j]].find(s[i+j]) != mpp[sub[j]].end())
+                // toh checking current character,
+                // case 1-> agar same char hai toh aage badho
+                // case 2-> apan ko sub[j] wala char chahiye s[i+j] ki jagah,
+                // sub wale char ko map me dhundo s[i+j] wala char bana payega
+                // kya ye, agar bana payega toh aage badho, nai toh that means
+                // char cannot be replaced, in this case go to next substring
+
+                if (s[i + j] == sub[j] ||
+                    mpp[sub[j]].find(s[i + j]) != mpp[sub[j]].end())
                     continue;
 
                 // we here means string nai bani
