@@ -24,7 +24,7 @@ public:
 
             // map me bhi idx ka element update karlo
 
-            // new element ka idx daal do bass, purana alag karne ka no need
+            // new element ka idx daal do bass, purana alag karne ka no need, purana ka erase will take time, just overrite the existing value
             mpp[y]=idx;
         }
 
