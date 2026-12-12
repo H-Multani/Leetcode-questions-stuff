@@ -1,37 +1,30 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        // ok toh simple logic hai essentially, biggest 2 ka product nikal lo,
-        // then 3rd wala 10^5 ya -10^5 rakh dena mast easy
+        // ab banante hai optimal solution, biggest 2 numerical value chahiye apan ko, since bigg 2 ka product kar lenge and third will be 10^5
 
-        // toh sort kardo pehle toh so that order me aa jaaye elements
-        sort(nums.begin(), nums.end());
+        // looping karke biggest value nikal sakte O(n) me apan, nikal lenge
 
-        // ab biggest 2 elements ka product can be in 3 ways,
-        // way 1-> nums[0]*nums[1];
-        // when 2 most -ve elements make +ve element, like (-5)*(-10)-> +50
+        int big1=INT_MIN,big2=INT_MIN;
 
-        // way 2-> nums[n-1]*nums[n-2];
-        // when 2 most +ve elements make +ve element biggest, like (5)*(10)->
-        // +50
+        // biggest 2 values nikalne ka logic tha apan ke paas O(n) wala 
 
-        // way 3-> nums[0]*nums[n-1];
-        // when 1 most +ve and -ve elements make bigg -ve element biggest, like
-        // (-5)*(10)-> -50, useful since numerically bigg
+        for(auto it:nums){
+            int val=abs(it);
 
-        // apna kaam biggest numeric value se hai , uske sign se nai hai apna
-        // kaam kuchh
+            if(val>big1){
+                big2=big1;
+                big1=val;
+            }
+            else if (val>big2){
+                big2=val;
+            }
+        }
 
-        // since bigg number ke sath - hoga toh third value will be -10^5 and
-        // bigg number ke sath + hoga toh third value will be +10^5
+        // ab 2 biggest values nikal gyi hai, ans will be big1*big2*100000 
 
-        // toh jo bhi maxm ans hai nikal lo pehle toh
-        int n = nums.size();
-        long long ans =
-            max({abs(1LL*nums[n - 1] * nums[n - 2]), abs(1LL*nums[0] * nums[1]),abs(1LL*nums[0]*nums[n-1])});
+        return 1LL*big1*big2*100000;
 
-        // ab jo bhi aaya ye +Ve hi hoga,since - wale ko +Ve bna diya abs se, ab
-        // third element will be 10^5 +ve wala, multiply and return GG
-        return ans * 100000;
+
     }
 };
