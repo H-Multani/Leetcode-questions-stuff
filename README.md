@@ -24,6 +24,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0486-predict-the-winner](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0486-predict-the-winner) |
 | [0539-minimum-time-difference](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0539-minimum-time-difference) |
 | [0670-maximum-swap](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0670-maximum-swap) |
+| [0672-bulb-switcher-ii](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0672-bulb-switcher-ii) |
 | [0767-prime-number-of-set-bits-in-binary-representation](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0767-prime-number-of-set-bits-in-binary-representation) |
 | [0797-rabbits-in-forest](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0797-rabbits-in-forest) |
 | [0804-rotated-digits](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0804-rotated-digits) |
@@ -125,6 +126,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0268-missing-number](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0268-missing-number) |
 | [0342-power-of-four](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0342-power-of-four) |
 | [0371-sum-of-two-integers](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0371-sum-of-two-integers) |
+| [0672-bulb-switcher-ii](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0672-bulb-switcher-ii) |
 | [0693-binary-number-with-alternating-bits](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0693-binary-number-with-alternating-bits) |
 | [0767-prime-number-of-set-bits-in-binary-representation](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0767-prime-number-of-set-bits-in-binary-representation) |
 | [0899-binary-gap](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0899-binary-gap) |
@@ -1652,6 +1654,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0417-pacific-atlantic-water-flow](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0417-pacific-atlantic-water-flow) |
 | [0543-diameter-of-binary-tree](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0543-diameter-of-binary-tree) |
 | [0547-number-of-provinces](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0547-number-of-provinces) |
+| [0672-bulb-switcher-ii](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0672-bulb-switcher-ii) |
 | [0684-redundant-connection](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0684-redundant-connection) |
 | [0794-swim-in-rising-water](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0794-swim-in-rising-water) |
 | [0820-find-eventual-safe-states](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0820-find-eventual-safe-states) |
@@ -1699,6 +1702,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0207-course-schedule](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0207-course-schedule) |
 | [0417-pacific-atlantic-water-flow](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0417-pacific-atlantic-water-flow) |
 | [0547-number-of-provinces](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0547-number-of-provinces) |
+| [0672-bulb-switcher-ii](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0672-bulb-switcher-ii) |
 | [0684-redundant-connection](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0684-redundant-connection) |
 | [0787-sliding-puzzle](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0787-sliding-puzzle) |
 | [0794-swim-in-rising-water](https://github.com/H-Multani/Leetcode-questions-stuff/tree/master/0794-swim-in-rising-water) |
